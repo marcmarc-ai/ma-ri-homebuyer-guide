@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MA/RI First-Time Home Buyer Guide</title>
+    <style>
+        :root {
+            --header: #1E3A5F;
+            --header-light: #2D4A6F;
+            --primary: #C2410C;
+            --primary-dark: #9A3412;
+            --secondary: #57534E;
+            --success: #0F766E;
+            --warning: #B45309;
+            --danger: #B91C1C;
+            --bg: #FAFAF9;
+            --card: #FFFFFF;
+            --text: #1C1917;
+            --text-muted: #78716C;
+            --border: #E7E5E4;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.05);
+            --shadow-lg: 0 4px 20px rgba(0,0,0,0.1);
+            --radius: 16px;
+            --radius-sm: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 16px;
+            padding-bottom: 100px;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--header) 0%, var(--header-light) 100%);
+            color: white;
+            padding: 1.75rem 1.5rem;
+            text-align: center;
+        }
+
+        .region-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.15);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            backdrop-filter: blur(4px);
+        }
+
+        .region-badge svg {
+            width: 18px;
+            height: 18px;
+            stroke: rgba(255,255,255,0.9);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* NAV */
+        .nav-container {
+            background: var(--card);
+            padding: 12px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .property-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 12px;
+            border: none;
+            background: var(--bg);
+            border-radius: 100px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: #F5F5F4;
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .nav-btn span {
+            display: none;
+        }
+
+        @media (min-width: 600px) {
+            .property-nav {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            .nav-btn span {
+                display: inline;
+            }
+            .nav-btn {
+                padding: 10px 14px;
+            }
+        }
+
+        /* MAIN */
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 16px;
+        }
+
+        .property-section {
+            display: none;
+        }
+
+        .property-section.active {
+            display: block;
+        }
+
+        /* SECTION HEADER */
+        .section-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .section-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 2px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* PROGRESS */
+        .progress-box {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--secondary);
+            white-space: nowrap;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--bg);
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--success);
+            border-radius: 100px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .card.open .card-header {
+            border-bottom-color: var(--border);
+        }
+
+        .card-header h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-header h3 svg {
+            width: 22px;
+            height: 22px;
+            color: var(--primary);
+        }
+
+        .card.regional .card-header h3 svg { color: var(--primary); }
+        .card.red-flag .card-header h3 svg { color: var(--danger); }
+
+        .card-arrow {
+            width: 20px;
+            height: 20px;
+            color: var(--text-muted);
+            transition: transform 0.2s ease;
+        }
+
+        .card.open .card-arrow {
+            transform: rotate(180deg);
+        }
+
+        .card-body {
+            display: none;
+            padding: 6px 18px 18px;
+        }
+
+        .card.open .card-body {
+            display: block;
+        }
+
+        /* CHECK ITEMS */
+        .check-item {
+            display: flex;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: flex-start;
+            position: relative;
+        }
+
+        .check-item:last-child {
+            border-bottom: none;
+        }
+
+        .check-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            margin-top: 1px;
+            flex-shrink: 0;
+            accent-color: var(--success);
+            cursor: pointer;
+        }
+
+        .check-content {
+            flex: 1;
+            padding-right: 42px;
+        }
+
+        .check-item.done .check-content {
+            opacity: 0.4;
+        }
+
+        .check-item.done .item-title {
+            text-decoration: line-through;
+        }
+
+        .item-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        .item-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            display: block;
+            line-height: 1.5;
+        }
+
+        .cost-tag {
+            display: inline-block;
+            background: #ECFDF5;
+            color: var(--success);
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 8px;
+            margin-right: 6px;
+        }
+
+        .cost-tag.warning {
+            background: #FEF3C7;
+            color: var(--warning);
+        }
+
+        .cost-tag.danger {
+            background: #FEE2E2;
+            color: var(--danger);
+        }
+
+        /* INFO BUTTON */
+        .info-btn {
+            position: absolute;
+            top: 16px;
+            right: 0;
+            width: 32px;
+            height: 32px;
+            background: var(--bg);
+            color: var(--secondary);
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .info-btn:hover {
+            background: var(--border);
+        }
+
+        .info-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 9999;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.2s, visibility 0.2s;
+        }
+
+        .modal-overlay.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--card);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 24px 24px 0 0;
+            padding: 28px 24px;
+            padding-bottom: 40px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-term {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .modal-def {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-def:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .modal-close {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 100px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* TIPS BOX */
+        .tips-box {
+            background: #ECFDF5;
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            margin-top: 16px;
+        }
+
+        .tips-box h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-box h4 svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .tip {
+            font-size: 0.9rem;
+            padding: 8px 0;
+            padding-left: 26px;
+            position: relative;
+            color: var(--text);
+        }
+
+        .tip::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 14px;
+            height: 14px;
+            background: var(--success);
+            border-radius: 50%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white' stroke-width='3'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M5 13l4 4L19 7'/%3E%3C/svg%3E");
+            background-size: 9px;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /* COST TABLES */
+        .cost-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        .cost-table th {
+            background: var(--bg);
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .cost-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cost-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cost-table a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .cost-table a:hover {
+            text-decoration: underline;
+        }
+
+        /* TOOL CARDS */
+        .tool-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .tool-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tool-card h3 svg {
+            width: 20px;
+            height: 20px;
+            color: var(--primary);
+        }
+
+        .tool-card p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .tool-link {
+            display: block;
+            padding: 12px 20px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-align: center;
+            margin-bottom: 10px;
+            transition: opacity 0.2s;
+        }
+
+        .tool-link:hover {
+            opacity: 0.9;
+        }
+
+        .tool-link:last-child {
+            margin-bottom: 0;
+        }
+
+        .tool-link.secondary {
+            background: var(--secondary);
+        }
+
+        .tool-link.success {
+            background: var(--success);
+        }
+
+        .tool-category {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin: 32px 0 16px 0;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tool-category:first-child {
+            margin-top: 0;
+        }
+
+        /* PROGRAM CARDS */
+        .program-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 18px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--success);
+        }
+
+        .program-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .program-card h3 svg {
+            width: 22px;
+            height: 22px;
+            color: var(--success);
+        }
+
+        .program-card .subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .program-card ul {
+            margin: 0 0 16px 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .program-card li {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .program-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+        }
+
+        .program-card .highlight {
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .program-card .warning-text {
+            font-size: 0.8rem;
+            color: var(--danger);
+            margin-top: 12px;
+            padding: 10px 12px;
+            background: #FEF2F2;
+            border-radius: var(--radius-sm);
+        }
+
+        /* RESET BUTTON */
+        .reset-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 10px 16px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 100px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .reset-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="region-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="21"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>
+            Massachusetts & Rhode Island
+        </div>
+        <h1>First-Time Home Buyer Guide</h1>
+        <p>Regional checklists with New England-specific costs</p>
+    </header>
+
+    <div class="nav-container">
+        <nav class="property-nav">
+            <button class="nav-btn active" onclick="showSection('single-family', this)">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                <span>Single-Family</span>
+            </button>
+            <button class="nav-btn" onclick="showSection('condo', this)">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                <span>Condo</span>
+            </button>
+            <button class="nav-btn" onclick="showSection('townhouse', this)">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
+                <span>Townhouse</span>
+            </button>
+            <button class="nav-btn" onclick="showSection('costs', this)">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Costs</span>
+            </button>
+            <button class="nav-btn" onclick="showSection('tools', this)">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>Tools</span>
+            </button>
+            <button class="nav-btn" onclick="showSection('programs', this)">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                <span>Programs</span>
+            </button>
+        </nav>
+    </div>
+
+    <main>
+        <!-- SINGLE-FAMILY -->
+        <section id="single-family" class="property-section active">
+            <div class="section-header">
+                <h2>Single-Family Home</h2>
+                <p>Full ownership of land and structure</p>
+            </div>
+
+            <div class="progress-box">
+                <span class="progress-text"><span class="checked-count">0</span> / <span class="total-count">0</span></span>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="card regional open">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3>
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                        Regional Must-Checks
+                    </h3>
+                    <svg class="card-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div class="card-body">
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-r1" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Radon testing (Critical)</span>
+                            <span class="item-desc">1 in 4 MA/RI homes have elevated levels. Middlesex, Essex, Worcester highest risk. Test in winter.</span>
+                            <span class="cost-tag">Test: $100–$235</span>
+                            <span class="cost-tag warning">Mitigation: $1K–$2.5K</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('radon,pcil')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-r2" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Title V septic inspection</span>
+                            <span class="item-desc">Required for sale in MA. Valid 2 years (3 if pumped annually). 30%+ of MA homes use septic.</span>
+                            <span class="cost-tag">Inspection: $500–$700</span>
+                            <span class="cost-tag danger">New system: $18K–$50K</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('titlev,septic')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-r3" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Oil tank status & history</span>
+                            <span class="item-desc">Check for buried tanks (common pre-1980). MA law requires removal within 24 months if unused.</span>
+                            <span class="cost-tag warning">Removal: $4.2K–$5.9K</span>
+                            <span class="cost-tag danger">If leaking: $20K–$100K+</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('oiltank')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-r4" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Ice dam history & prevention</span>
+                            <span class="item-desc">Ask about past damage. Check attic insulation (should be R-49+). Look for water stains near exterior walls.</span>
+                            <span class="cost-tag">Steam removal: $800–$2,400</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('icedam,rvalue')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-r5" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Golf course proximity warning</span>
+                            <span class="item-desc">Homes within ½ mile face health risks from pesticide drift and groundwater contamination.</span>
+                            <span class="cost-tag warning">Request comprehensive water test</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('golfcourse')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-r6" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Well water testing (if private)</span>
+                            <span class="item-desc">Test for bacteria, arsenic, nitrates, radon in water.</span>
+                            <span class="cost-tag">Basic: $70–$190</span>
+                            <span class="cost-tag">Comprehensive: $265–$500</span>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-r7" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Flood zone check</span>
+                            <span class="item-desc">New FEMA maps expanded flood zones. Use FEMA tool in Tools tab.</span>
+                            <span class="cost-tag warning">Insurance: $500–$3K+/yr</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('floodzone')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-r8" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Lead paint disclosure (pre-1978)</span>
+                            <span class="item-desc">MA has strict laws. Average de-leading ~$6,000/unit. $3,000 tax credit available.</span>
+                            <span class="cost-tag warning">De-leading: $1.5K–$30K</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('leadpaint')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-r9" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Heating fuel type</span>
+                            <span class="item-desc">Heat pumps eligible for up to $10,000 Mass Save rebate! See Programs tab.</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('masssave')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3>
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        Exterior & Structure
+                    </h3>
+                    <svg class="card-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div class="card-body">
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-1" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Roof age & condition</span>
+                            <span class="item-desc">Asphalt shingles last 20-25 years in NE. Check for curling, missing shingles.</span>
+                            <span class="cost-tag warning">Replacement: $10K–$36K</span>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-2" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Foundation type & condition</span>
+                            <span class="item-desc">Fieldstone foundations (pre-1920) more prone to radon. Check for cracks.</span>
+                            <span class="cost-tag danger">Repair: $2.7K–$31K</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('fieldstone')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-3" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Windows age & condition</span>
+                            <span class="item-desc">Look for condensation between panes. Mass Save offers $75/window rebate.</span>
+                            <span class="cost-tag warning">Replacement: $500–$1,800/ea</span>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-4" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Chimney condition</span>
+                            <span class="item-desc">Check for damaged mortar, leaning, cracked cap.</span>
+                            <span class="cost-tag">Repair: $150–$7K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3>
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        Major Systems
+                    </h3>
+                    <svg class="card-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div class="card-body">
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-5" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Furnace/boiler age & type</span>
+                            <span class="item-desc">Gas furnace lifespan 15-20 years. Oil boilers need annual tune-ups.</span>
+                            <span class="cost-tag warning">Gas: $4K–$9K</span>
+                            <span class="cost-tag warning">Oil boiler: $2.4K–$9K</span>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-6" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">A/C or heat pump system</span>
+                            <span class="item-desc">Mini-splits popular for retrofitting. Mass Save rebates up to $10,000!</span>
+                            <span class="cost-tag">Central AC: $4.5K–$12K</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('minisplit,masssave')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-7" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Electrical panel</span>
+                            <span class="item-desc">200 amp better for EV chargers. Watch for Federal Pacific/Zinsco panels.</span>
+                            <span class="cost-tag warning">200A upgrade: $2.5K–$8K</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('badpanels')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-8" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Plumbing material</span>
+                            <span class="item-desc">Galvanized pipes (pre-1960) need replacement. Copper or PEX preferred.</span>
+                            <span class="cost-tag warning">Repipe: $4K–$20K</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('galvanized,pex')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card red-flag">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3>
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        Red Flags
+                    </h3>
+                    <svg class="card-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div class="card-body">
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-9" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Fill pipe or vent near foundation</span>
+                            <span class="item-desc">Sign of buried oil tank. Get tank sweep before closing.</span>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-10" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Fresh paint on ceiling near exterior walls</span>
+                            <span class="item-desc">May be covering ice dam water damage.</span>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-11" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Cesspool instead of septic</span>
+                            <span class="item-desc">Cesspools harder to pass Title V. May need full replacement.</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('cesspool')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="sf-12" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Dehumidifier running constantly</span>
+                            <span class="item-desc">Sign of serious basement moisture problem.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips-box">
+                <h4>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    Pro Tips
+                </h4>
+                <div class="tip"><strong>Mass Save:</strong> Free energy assessment + up to $10K heat pump rebates!</div>
+                <div class="tip"><strong>Radon:</strong> Test in winter (Nov-Mar) when homes are sealed.</div>
+                <div class="tip"><strong>Title V Tax Credit:</strong> Up to $18,000 credit for septic repairs.</div>
+                <div class="tip"><strong>Oil Tank:</strong> Get a "tank sweep" on any pre-1980 home.</div>
+            </div>
+        </section>
+
+        <!-- CONDO -->
+        <section id="condo" class="property-section">
+            <div class="section-header">
+                <h2>Condo</h2>
+                <p>You own the unit; HOA handles common areas</p>
+            </div>
+
+            <div class="progress-box">
+                <span class="progress-text"><span class="checked-count">0</span> / <span class="total-count">0</span></span>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="card regional open">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3>
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                        Regional Specifics
+                    </h3>
+                    <svg class="card-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div class="card-body">
+                    <div class="check-item">
+                        <input type="checkbox" id="c-1" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Radon in ground-floor units</span>
+                            <span class="item-desc">Ground floor condos can have elevated radon. Ask if building tested.</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('radon')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="c-2" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">FHA/VA loan approval status</span>
+                            <span class="item-desc">~50% of MA condos not FHA-approved. Check HUD tool in Tools tab.</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('fhava')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="c-3" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Parking (critical in Boston)</span>
+                            <span class="item-desc">Is parking deeded? Monthly fee? Guest parking?</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('deeded')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card open">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3>
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        HOA & Financials
+                    </h3>
+                    <svg class="card-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div class="card-body">
+                    <div class="check-item">
+                        <input type="checkbox" id="c-4" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Monthly HOA fees & what's included</span>
+                            <span class="item-desc">Heat? Hot water? Cable? Insurance? Varies widely.</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('hoa')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="c-5" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Reserve fund adequacy</span>
+                            <span class="item-desc">Should be 70%+ funded. Underfunded = special assessments coming.</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('reservefund,specialassessment')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="c-6" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">HOA meeting minutes (12 months)</span>
+                            <span class="item-desc">Reveals disputes, upcoming projects, management quality.</span>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="c-7" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Review CC&Rs thoroughly</span>
+                            <span class="item-desc">Pet rules? Rental restrictions? Renovation limits?</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('ccrs')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card red-flag">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3>
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        Red Flags
+                    </h3>
+                    <svg class="card-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div class="card-body">
+                    <div class="check-item">
+                        <input type="checkbox" id="c-8" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Multiple units for sale</span>
+                            <span class="item-desc">May indicate building problems or upcoming assessment.</span>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="c-9" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Very low HOA fees</span>
+                            <span class="item-desc">Likely underfunded reserves = big assessment coming.</span>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="c-10" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Ongoing litigation</span>
+                            <span class="item-desc">Check if HOA is suing or being sued.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOWNHOUSE -->
+        <section id="townhouse" class="property-section">
+            <div class="section-header">
+                <h2>Townhouse</h2>
+                <p>Multi-story with shared party walls</p>
+            </div>
+
+            <div class="progress-box">
+                <span class="progress-text"><span class="checked-count">0</span> / <span class="total-count">0</span></span>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="card regional open">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3>
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                        Regional Specifics
+                    </h3>
+                    <svg class="card-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div class="card-body">
+                    <div class="check-item">
+                        <input type="checkbox" id="t-1" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Radon testing</span>
+                            <span class="item-desc">Townhouses with basements need radon testing like single-family.</span>
+                            <span class="cost-tag">Test: $100–$235</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('radon')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="t-2" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Golf course proximity warning</span>
+                            <span class="item-desc">If near a golf course, get comprehensive water testing.</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('golfcourse')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="t-3" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Title V (if septic)</span>
+                            <span class="item-desc">Some suburban townhouses use shared septic.</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('titlev')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card open">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3>
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        Party Wall & Ownership
+                    </h3>
+                    <svg class="card-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div class="card-body">
+                    <div class="check-item">
+                        <input type="checkbox" id="t-4" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Party wall agreement exists?</span>
+                            <span class="item-desc">Should outline maintenance, repair costs. Have attorney review.</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('partywall')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="t-5" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Fee-simple vs condo ownership</span>
+                            <span class="item-desc">Fee-simple = you own land. Condo = just unit interior.</span>
+                        </div>
+                        <button class="info-btn" onclick="showInfo('feesimple')">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="t-6" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Sound insulation between units</span>
+                            <span class="item-desc">Ask neighbors about noise. Visit at different times.</span>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="t-7" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">End unit vs middle unit</span>
+                            <span class="item-desc">End units = more windows, only one shared wall. Worth premium.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card red-flag">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3>
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        Red Flags
+                    </h3>
+                    <svg class="card-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div class="card-body">
+                    <div class="check-item">
+                        <input type="checkbox" id="t-8" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">No party wall agreement</span>
+                            <span class="item-desc">Creates uncertainty about shared wall responsibilities.</span>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="t-9" onchange="handleCheck(this)">
+                        <div class="check-content">
+                            <span class="item-title">Neighbor's unit poorly maintained</span>
+                            <span class="item-desc">Their neglect can affect your property.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COSTS -->
+        <section id="costs" class="property-section">
+            <div class="section-header">
+                <h2>MA/RI Repair Costs</h2>
+                <p>2024–2025 estimates with source links</p>
+            </div>
+
+            <div class="card open">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3>
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                        Regional Items
+                    </h3>
+                    <svg class="card-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div class="card-body">
+                    <table class="cost-table">
+                        <tr><th>Item</th><th>Cost</th><th>Source</th></tr>
+                        <tr><td>Radon test (pro)</td><td>$100–$235</td><td><a href="https://www.radontestinginma.com/FAQs.html" target="_blank">RadonTestingInMA</a></td></tr>
+                        <tr><td>Radon mitigation</td><td>$1K–$2.5K</td><td><a href="https://www.mass.gov/info-details/fixing-radon-in-your-home" target="_blank">Mass.gov</a></td></tr>
+                        <tr><td>Title V inspection</td><td>$500–$700</td><td><a href="https://www.homeadvisor.com/cost/inspectors-and-appraisers/title-5-inspection/" target="_blank">HomeAdvisor</a></td></tr>
+                        <tr><td>New septic system</td><td>$18K–$50K</td><td><a href="https://massrealestatenews.com/cost-septic-system/" target="_blank">MassRealEstateNews</a></td></tr>
+                        <tr><td>Oil tank removal</td><td>$4.2K–$5.9K</td><td><a href="https://www.commtank.com/services/underground-tank-removal-ma/" target="_blank">CommTank</a></td></tr>
+                        <tr style="color: var(--danger)"><td>Oil spill cleanup</td><td>$20K–$100K+</td><td><a href="https://www.mass.gov/guides/site-cleanup-for-homeowners" target="_blank">MassDEP</a></td></tr>
+                        <tr><td>Ice dam removal</td><td>$800–$2,400</td><td><a href="https://homeguide.com/costs/ice-dam-removal-cost" target="_blank">HomeGuide</a></td></tr>
+                        <tr><td>De-leading (avg)</td><td>~$6,000/unit</td><td><a href="https://masslandlords.net/laws/lead-paint/" target="_blank">MassLandlords</a></td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card open">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3>
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        Major Systems
+                    </h3>
+                    <svg class="card-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div class="card-body">
+                    <table class="cost-table">
+                        <tr><th>Item</th><th>Cost</th><th>Source</th></tr>
+                        <tr><td>Roof replacement</td><td>$10K–$36K</td><td><a href="https://www.fixr.com/costs/roof-replacement-massachusetts" target="_blank">Fixr</a></td></tr>
+                        <tr><td>Gas furnace</td><td>$4K–$9K</td><td><a href="https://www.sumzeroenergysystems.com/blog/how-much-does-gas-furnace-installation-cost-in-massachusetts" target="_blank">SumZero</a></td></tr>
+                        <tr><td>Oil boiler</td><td>$2.4K–$9K</td><td><a href="https://www.angi.com/articles/how-much-does-boiler-installation-cost/ma/boston" target="_blank">Angi</a></td></tr>
+                        <tr><td>Central AC</td><td>$4.5K–$12K</td><td><a href="https://dempseyenergy.com/how-much-to-install-central-ac-in-massachusetts-complete-guide/" target="_blank">Dempsey</a></td></tr>
+                        <tr><td>Mini-split/zone</td><td>$3.5K–$10K</td><td><a href="https://goendlessenergy.com/blog/mass-save-program/mass-save-programs-new-10000-whole-home-rebate/" target="_blank">EndlessEnergy</a></td></tr>
+                        <tr><td>200A panel</td><td>$2.5K–$8K</td><td><a href="https://www.angi.com/articles/ask-angie-what-does-it-cost-upgrade-200-amps.htm" target="_blank">Angi</a></td></tr>
+                        <tr><td>Repipe (PEX)</td><td>$4K–$6K</td><td><a href="https://boston.sila.com/plumbing-services/repiping-installation-cost-near-stoneham-massachusetts/" target="_blank">Sila</a></td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card open">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3>
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        Exterior & Interior
+                    </h3>
+                    <svg class="card-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div class="card-body">
+                    <table class="cost-table">
+                        <tr><th>Item</th><th>Cost</th><th>Source</th></tr>
+                        <tr><td>Vinyl siding</td><td>$18K–$31K</td><td><a href="https://www.gfsprague.com/ma/siding-cost-calculator" target="_blank">GF Sprague</a></td></tr>
+                        <tr><td>Window (each)</td><td>$500–$1,800</td><td><a href="https://vistahomeimprovement.com/window-replacement-cost-massachusetts-a-2024-pricing-guide/" target="_blank">Vista</a></td></tr>
+                        <tr><td>Basement waterproof</td><td>$2.1K–$10.6K</td><td><a href="https://www.angi.com/articles/how-much-does-basement-waterproofing-cost/ma/boston" target="_blank">Angi</a></td></tr>
+                        <tr><td>Foundation repair</td><td>$2.7K–$31K</td><td><a href="https://www.homeblue.com/foundation-repair/boston-ma-foundation-repair-cost.htm" target="_blank">HomeBlue</a></td></tr>
+                        <tr><td>Chimney repair</td><td>$150–$7K</td><td><a href="https://nehemiaslandscaping.com/chimney-repair-cost-massachusetts/" target="_blank">Nehemias</a></td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tips-box">
+                <h4>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    Important Notes
+                </h4>
+                <div class="tip">Boston-area labor runs 50%+ above national averages</div>
+                <div class="tip">Get 3 quotes minimum for any major work</div>
+                <div class="tip">Check Programs tab for rebates that offset costs!</div>
+            </div>
+        </section>
+
+        <!-- TOOLS -->
+        <section id="tools" class="property-section">
+            <div class="section-header">
+                <h2>Tools & Resources</h2>
+                <p>Official links to verify property info</p>
+            </div>
+
+            <div class="tool-category">Environmental & Safety</div>
+
+            <div class="tool-card">
+                <h3>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    FEMA Flood Map Lookup
+                </h3>
+                <p>Check if a property is in a flood zone before making an offer.</p>
+                <a href="https://msc.fema.gov/portal/search" target="_blank" class="tool-link">Open FEMA Flood Map</a>
+            </div>
+
+            <div class="tool-card">
+                <h3>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    Massachusetts Radon Info
+                </h3>
+                <p>State radon data and certified mitigator list.</p>
+                <a href="https://www.mass.gov/radon" target="_blank" class="tool-link">Mass.gov Radon</a>
+                <a href="https://matracking.ehs.state.ma.us/Environmental-Data/radon/index.html" target="_blank" class="tool-link secondary">Radon Data by Town</a>
+            </div>
+
+            <div class="tool-card">
+                <h3>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    Rhode Island Radon Info
+                </h3>
+                <p>RI radon testing requirements.</p>
+                <a href="https://health.ri.gov/radon" target="_blank" class="tool-link">RI Health - Radon</a>
+            </div>
+
+            <div class="tool-category">Condo & Financing</div>
+
+            <div class="tool-card">
+                <h3>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                    HUD FHA Condo Lookup
+                </h3>
+                <p>Check if a condo is FHA-approved for low down payment loans.</p>
+                <a href="https://entp.hud.gov/idapp/html/condlook.cfm" target="_blank" class="tool-link">HUD Condo Search</a>
+            </div>
+
+            <div class="tool-category">Water Testing</div>
+
+            <div class="tool-card">
+                <h3>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                    Find Certified Water Lab (MA)
+                </h3>
+                <p>Official list of certified labs for well water testing.</p>
+                <a href="https://www.mass.gov/how-to/find-a-certified-laboratory-for-water-testing" target="_blank" class="tool-link">MA Certified Labs</a>
+            </div>
+
+            <div class="tool-category">DIY Test Kits</div>
+
+            <div class="tool-card">
+                <h3>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    Order Radon Test Kit
+                </h3>
+                <p>Low-cost test kits ($10–$50) from National Radon Program.</p>
+                <a href="https://sosradon.org/test-kits" target="_blank" class="tool-link success">Order Radon Kit</a>
+            </div>
+
+            <div class="tool-category">Tax Credits</div>
+
+            <div class="tool-card">
+                <h3>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2zM10 8.5a.5.5 0 11-1 0 .5.5 0 011 0zm5 5a.5.5 0 11-1 0 .5.5 0 011 0z"/></svg>
+                    MA Title V Septic Tax Credit
+                </h3>
+                <p>Claim up to $18,000 total for septic repairs.</p>
+                <a href="https://www.mass.gov/info-details/massachusetts-residential-property-tax-credits" target="_blank" class="tool-link success">Title V Tax Credit</a>
+            </div>
+
+            <div class="tool-card">
+                <h3>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2zM10 8.5a.5.5 0 11-1 0 .5.5 0 011 0zm5 5a.5.5 0 11-1 0 .5.5 0 011 0z"/></svg>
+                    MA Lead Paint Tax Credit
+                </h3>
+                <p>$3,000 credit per unit for de-leading compliance.</p>
+                <a href="https://www.maleadpaintinspector.com/blog/mass-lead-paint-removal-tax-credit" target="_blank" class="tool-link success">Lead Paint Credit</a>
+            </div>
+        </section>
+
+        <!-- PROGRAMS -->
+        <section id="programs" class="property-section">
+            <div class="section-header">
+                <h2>Rebates & Programs</h2>
+                <p>Money-saving programs for MA/RI buyers</p>
+            </div>
+
+            <div class="tool-category">Massachusetts Energy</div>
+
+            <div class="program-card">
+                <h3>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    Mass Save
+                </h3>
+                <div class="subtitle">masssave.com</div>
+                <ul>
+                    <li><span class="highlight">FREE</span> home energy assessment</li>
+                    <li>Heat pump rebates up to <span class="highlight">$10,000</span></li>
+                    <li><span class="highlight">0% HEAT Loan</span> up to $25,000</li>
+                    <li>$750 heat pump water heater rebate</li>
+                    <li>$75/window rebate</li>
+                    <li>Insulation rebates 75–100% covered</li>
+                </ul>
+                <div class="warning-text">Heat pump rebates decrease Jan 1, 2026!</div>
+                <a href="https://www.masssave.com/" target="_blank" class="tool-link success">Visit Mass Save</a>
+            </div>
+
+            <div class="tool-category">MA Down Payment Help</div>
+
+            <div class="program-card">
+                <h3>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    MassHousing Down Payment Assistance
+                </h3>
+                <div class="subtitle">masshousing.com</div>
+                <ul>
+                    <li>Up to <span class="highlight">$30,000</span> down payment assistance</li>
+                    <li>Interest-free deferred loan</li>
+                    <li>97% financing with 3% down</li>
+                    <li>MI Plus: Covers mortgage if you lose job</li>
+                </ul>
+                <a href="https://www.masshousing.com/en/home-ownership/homebuyers/down-payment-assistance" target="_blank" class="tool-link success">MassHousing DPA</a>
+            </div>
+
+            <div class="program-card">
+                <h3>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    ONE Mortgage Program
+                </h3>
+                <div class="subtitle">Mass.gov</div>
+                <ul>
+                    <li>Fixed-rate mortgages for first-time buyers</li>
+                    <li>Low down payments</li>
+                    <li>No PMI</li>
+                </ul>
+                <a href="https://www.mass.gov/info-details/one-mortgage-program" target="_blank" class="tool-link">ONE Mortgage</a>
+            </div>
+
+            <div class="tool-category">Rhode Island</div>
+
+            <div class="program-card">
+                <h3>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    Rhode Island Housing
+                </h3>
+                <div class="subtitle">rihousing.com</div>
+                <ul>
+                    <li><span class="highlight">15kDPA:</span> $15,000 at 0% interest</li>
+                    <li><span class="highlight">FirstGenHomeRI:</span> $25,000 forgivable after 5 years</li>
+                    <li><span class="highlight">RI Statewide DPA Grant:</span> $17,500 grant (no repayment!)</li>
+                </ul>
+                <a href="https://www.rihousing.com/buyers/" target="_blank" class="tool-link success">RI Housing</a>
+            </div>
+
+            <div class="tool-category">Federal Tax Credits</div>
+
+            <div class="program-card">
+                <h3>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2zM10 8.5a.5.5 0 11-1 0 .5.5 0 011 0zm5 5a.5.5 0 11-1 0 .5.5 0 011 0z"/></svg>
+                    Federal Energy Tax Credits
+                </h3>
+                <div class="subtitle">Through 2032</div>
+                <ul>
+                    <li><span class="highlight">30% credit</span> for energy upgrades</li>
+                    <li>Heat pumps: up to $2,000</li>
+                    <li>Windows: up to $600</li>
+                    <li>Electrical panel: up to $600</li>
+                </ul>
+                <a href="https://www.energystar.gov/about/federal-tax-credits" target="_blank" class="tool-link secondary">ENERGY STAR Credits</a>
+            </div>
+
+            <div class="tips-box">
+                <h4>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    Maximize Savings
+                </h4>
+                <div class="tip">Stack Mass Save rebates WITH federal tax credits</div>
+                <div class="tip">Schedule Mass Save assessment BEFORE buying</div>
+                <div class="tip">RI FirstGenHomeRI is FORGIVABLE – $25K free!</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">Definitions</div>
+            <div id="modal-terms"></div>
+            <button class="modal-close" onclick="closeModalBtn()">Got it</button>
+        </div>
+    </div>
+
+    <button class="reset-btn" onclick="resetAll()">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        Reset
+    </button>
+
+    <script>
+        var glossary = {
+            radon: { term: "Radon", def: "A naturally occurring radioactive gas from the ground. #2 cause of lung cancer. 1 in 4 MA/RI homes test above EPA action level." },
+            pcil: { term: "pCi/L", def: "Unit to measure radon. EPA recommends action at 4.0 pCi/L or higher." },
+            titlev: { term: "Title V", def: "MA law requiring septic inspection before home sale. Must pass or be repaired. Valid 2 years (3 if pumped annually)." },
+            septic: { term: "Septic System", def: "On-site wastewater treatment for homes without sewer. Waste goes to underground tank, then liquid drains to leach field." },
+            oiltank: { term: "Underground Oil Tank", def: "Buried fuel tanks common pre-1980. MA requires removal within 24 months if unused. If leaked, cleanup can exceed $100,000. Get 'tank sweep' before buying." },
+            icedam: { term: "Ice Dam", def: "Ice ridge at roof edge blocking drainage. Water backs up and leaks inside. Common in NE. Caused by heat escaping through poorly insulated attics." },
+            rvalue: { term: "R-Value", def: "Insulation effectiveness rating. Higher = better. R-49 is MA/RI code for attics. Older homes often have R-19 or less." },
+            floodzone: { term: "Flood Zone", def: "FEMA-designated higher flood risk areas. Lenders require flood insurance ($500–$3,000+/year) if in flood zone." },
+            masssave: { term: "Mass Save", def: "MA energy efficiency program. FREE assessments, heat pump rebates up to $10,000, 0% loans up to $25,000, insulation rebates." },
+            golfcourse: { term: "Golf Course Proximity", def: "Homes near golf courses may have health risks from pesticides in air and groundwater. Get comprehensive water testing if within ½ mile." },
+            leadpaint: { term: "Lead Paint", def: "Pre-1978 homes likely have lead paint. MA has strict disclosure laws. De-leading averages ~$6,000/unit. $3,000 state tax credit available." },
+            fieldstone: { term: "Fieldstone Foundation", def: "Foundations with irregular natural stones, common pre-1920. More porous, allowing more radon and moisture to enter." },
+            minisplit: { term: "Mini-Split Heat Pump", def: "Ductless heating/cooling system. Very efficient. Popular for adding AC to older homes. Mass Save offers up to $10,000 rebate." },
+            badpanels: { term: "Federal Pacific/Zinsco Panels", def: "1950s–1980s electrical panels with defective breakers that don't trip during overloads. Serious fire hazard. Insurance may require replacement." },
+            galvanized: { term: "Galvanized Pipes", def: "Steel pipes with zinc coating, common pre-1960. Corrode from inside, restricting flow. Usually need replacement." },
+            pex: { term: "PEX Piping", def: "Flexible plastic piping, modern standard. Cheaper than copper, freeze-resistant, easy to install." },
+            cesspool: { term: "Cesspool", def: "Old sewage system – pit where waste seeps into soil. Less effective than septic. Often fails Title V." },
+            hoa: { term: "HOA", def: "Homeowners Association managing shared spaces and enforcing rules in condos. All owners pay monthly fees and follow CC&Rs." },
+            specialassessment: { term: "Special Assessment", def: "One-time fee to condo owners for major repairs beyond reserve fund. Can be $10K–$50K+ with little warning." },
+            deeded: { term: "Deeded Parking", def: "Parking space legally attached to your deed – you own it. Transfers when you sell. Better than assigned spots." },
+            fhava: { term: "FHA/VA Loans", def: "Government-backed mortgages. FHA allows 3.5% down. VA for veterans. ~50% of MA condos aren't FHA-approved." },
+            reservefund: { term: "Reserve Fund", def: "HOA savings for major repairs. Healthy = 70%+ funded. Underfunded = special assessments coming." },
+            ccrs: { term: "CC&Rs", def: "Covenants, Conditions & Restrictions – rules governing condo life. Pets, rentals, renovations, noise. Read before buying!" },
+            partywall: { term: "Party Wall", def: "Shared wall between townhouses on property line. Both owners share maintenance. Agreement should specify who pays for repairs. Have attorney review." },
+            feesimple: { term: "Fee-Simple", def: "Complete ownership – you own building AND land. Condo-style = only interior. Fee-simple preferred for townhouses." }
+        };
+
+        function showSection(id, btn) {
+            var btns = document.querySelectorAll('.nav-btn');
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].classList.remove('active');
+            }
+            btn.classList.add('active');
+            
+            var sections = document.querySelectorAll('.property-section');
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].classList.remove('active');
+            }
+            document.getElementById(id).classList.add('active');
+            updateAllProgress();
+        }
+
+        function toggleCard(header) {
+            header.parentElement.classList.toggle('open');
+        }
+
+        function handleCheck(cb) {
+            var item = cb.closest('.check-item');
+            if (cb.checked) {
+                item.classList.add('done');
+            } else {
+                item.classList.remove('done');
+            }
+            localStorage.setItem('mari7-' + cb.id, cb.checked);
+            updateAllProgress();
+        }
+
+        function showInfo(termKeys) {
+            var keys = termKeys.split(',');
+            var container = document.getElementById('modal-terms');
+            container.innerHTML = '';
+            
+            for (var i = 0; i < keys.length; i++) {
+                var entry = glossary[keys[i].trim()];
+                if (entry) {
+                    var termDiv = document.createElement('div');
+                    termDiv.className = 'modal-term';
+                    termDiv.textContent = entry.term;
+                    container.appendChild(termDiv);
+                    
+                    var defDiv = document.createElement('div');
+                    defDiv.className = 'modal-def';
+                    defDiv.textContent = entry.def;
+                    container.appendChild(defDiv);
+                }
+            }
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function closeModal(e) {
+            if (e.target.id === 'modal') {
+                document.getElementById('modal').classList.remove('show');
+            }
+        }
+
+        function closeModalBtn() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        function updateAllProgress() {
+            var sections = document.querySelectorAll('.property-section');
+            for (var i = 0; i < sections.length; i++) {
+                var section = sections[i];
+                var checkboxes = section.querySelectorAll('.check-item input[type="checkbox"]');
+                var checked = section.querySelectorAll('.check-item input[type="checkbox"]:checked');
+                var total = checkboxes.length;
+                var count = checked.length;
+                var pct = total > 0 ? (count / total) * 100 : 0;
+                
+                var countEl = section.querySelector('.checked-count');
+                var totalEl = section.querySelector('.total-count');
+                var fillEl = section.querySelector('.progress-fill');
+                
+                if (countEl) countEl.textContent = count;
+                if (totalEl) totalEl.textContent = total;
+                if (fillEl) fillEl.style.width = pct + '%';
+            }
+        }
+
+        function resetAll() {
+            if (confirm('Reset all checklists?')) {
+                var cbs = document.querySelectorAll('.check-item input[type="checkbox"]');
+                for (var i = 0; i < cbs.length; i++) {
+                    cbs[i].checked = false;
+                    cbs[i].closest('.check-item').classList.remove('done');
+                    localStorage.removeItem('mari7-' + cbs[i].id);
+                }
+                updateAllProgress();
+            }
+        }
+
+        function loadSaved() {
+            var cbs = document.querySelectorAll('.check-item input[type="checkbox"]');
+            for (var i = 0; i < cbs.length; i++) {
+                if (localStorage.getItem('mari7-' + cbs[i].id) === 'true') {
+                    cbs[i].checked = true;
+                    cbs[i].closest('.check-item').classList.add('done');
+                }
+            }
+            updateAllProgress();
+        }
+
+        loadSaved();
+    </script>
+</body>
+</html>
